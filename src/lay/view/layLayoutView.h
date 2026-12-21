@@ -2,40 +2,40 @@
 #define HDR_layLayoutView
 
 
-#include <vector>
-#include "tlClassRegistry.h"
-#include "tlTypeTraits.h"
-#include "detail/utilsDeferredExecution.h"
-#include "utilsStream.h"
-#include "detail/utilsEvents.h"
-#include <map>
-#include <set>
 #include <list>
-#include <string>
+#include <map>
 #include <memory>
+#include <set>
+#include <string>
+#include <vector>
 
-#include <QtWidgets/QFrame>
 #include <QImage>
+#include <QtWidgets/QFrame>
 
-#include "layLayerProperties.h"
+#include "detail/geoInstElement.h"
+#include "detail/utilsDeferredExecution.h"
+#include "detail/utilsEvents.h"
+#include "gsi.h"
 #include "layAbstractMenu.h"
 #include "layAnnotationShapes.h"
-#include "layDispatcher.h"
-#include "layLayoutCanvas.h"
-#include "layColorPalette.h"
-#include "layStipplePalette.h"
-#include "layLineStylePalette.h"
-#include "layCellView.h"
-#include "layViewOp.h"
-#include "layEditable.h"
-#include "layPlugin.h"
-#include "layDisplayState.h"
 #include "layBookmarkList.h"
+#include "layCellView.h"
+#include "layColorPalette.h"
+#include "layDisplayState.h"
+#include "layDispatcher.h"
+#include "layEditable.h"
 #include "layEditorOptionsFrame.h"
-#include "gsi.h"
+#include "layLayerProperties.h"
+#include "layLayoutCanvas.h"
+#include "layLineStylePalette.h"
+#include "layPlugin.h"
+#include "layStipplePalette.h"
+#include "layViewOp.h"
+#include "tlClassRegistry.h"
 #include "tlException.h"
 #include "tlEvents.h"
-#include "detail/geoInstElement.h"
+#include "tlTypeTraits.h"
+#include "utilsStream.h"
 
 class QSpinBox;
 
