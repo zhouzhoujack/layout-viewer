@@ -1,5 +1,4 @@
-#ifndef HDR_antConfig
-#define HDR_antConfig
+#pragma once
 
 namespace lay
 {
@@ -20,5 +19,4 @@ constexpr const char* cfg_current_ruler_template = "current-ruler-template";
 
 }
 
-#endif
 
