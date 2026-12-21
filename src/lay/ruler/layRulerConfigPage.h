@@ -1,5 +1,4 @@
-#ifndef HDR_layRulerConfigPage
-#define HDR_layRulerConfigPage
+#pragma once
 
 #include "layRulerTemplate.h"
 #include "layConfigPage.h"
@@ -8,10 +7,10 @@ class QListWidgetItem;
 
 namespace Ui
 {
-  class RulerConfigPage;
-  class RulerConfigPage2;
-  class RulerConfigPage3;
-  class RulerConfigPage4;
+class RulerConfigPage;
+class RulerConfigPage2;
+class RulerConfigPage3;
+class RulerConfigPage4;
 }
 
 namespace lay
@@ -106,6 +105,4 @@ private:
 };
 
 } // namespace lay
-
-#endif
 

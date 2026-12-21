@@ -1,8 +1,5 @@
 #include "layRulerConfigPage.h"
 
-#include "detail/utilsString.h"
-#include "detail/utilsInternational.h"
-
 #include "ui_RulerConfigPage.h"
 #include "ui_RulerConfigPage2.h"
 #include "ui_RulerConfigPage3.h"
@@ -16,6 +13,8 @@
 
 #include "tlExceptions.h"
 #include "tlException.h"
+#include "tlInternational.h"
+#include "tlString.h"
 
 #include <QInputDialog>
 
@@ -44,7 +43,7 @@ RulerConfigPage::setup (lay::Dispatcher *root)
   //  Snap range
   int snap_range = 0;
   root->config_get (cfg_ruler_snap_range, snap_range);
-  mp_ui->ruler_snap_range_edit->setText (geo::to_qstring (geo::to_string (snap_range)));
+  mp_ui->ruler_snap_range_edit->setText (tl::to_qstring (tl::to_string (snap_range)));
 
   //  object and grid snap
   bool f = false;
@@ -61,9 +60,9 @@ RulerConfigPage::commit (lay::Dispatcher *root)
   root->config_set (cfg_ruler_grid_snap, mp_ui->ruler_grid_snap_cbx->isChecked ());
 
   int sr = 0;
-  geo::from_string (geo::to_string (mp_ui->ruler_snap_range_edit->text ()), sr);
+  tl::from_string (tl::to_string (mp_ui->ruler_snap_range_edit->text ()), sr);
   if (sr < 1 || sr > 1000) {
-    throw tl::Exception (geo::to_string (QObject::tr ("Not a valid pixel value (must be non-zero positive and not too large): %s")), geo::to_string (mp_ui->ruler_snap_range_edit->text ()));
+    throw tl::Exception (tl::to_string (QObject::tr ("Not a valid pixel value (must be non-zero positive and not too large): %s")), tl::to_string (mp_ui->ruler_snap_range_edit->text ()));
   }
   root->config_set (cfg_ruler_snap_range, sr);
 }
@@ -93,7 +92,7 @@ RulerConfigPage2::setup (lay::Dispatcher *root)
   if (max_number_of_rulers < 0) {
     mp_ui->num_rulers_edit->setText (QString ());
   } else {
-    mp_ui->num_rulers_edit->setText (geo::to_qstring (geo::to_string (max_number_of_rulers)));
+    mp_ui->num_rulers_edit->setText (tl::to_qstring (tl::to_string (max_number_of_rulers)));
   }
 
   //  color
@@ -112,7 +111,7 @@ RulerConfigPage2::commit (lay::Dispatcher *root)
 {
   int mr;
   try {
-    geo::from_string (geo::to_string (mp_ui->num_rulers_edit->text ()), mr);
+    tl::from_string (tl::to_string (mp_ui->num_rulers_edit->text ()), mr);
   } catch (...) {
     mr = -1;
   }
@@ -243,7 +242,7 @@ RulerConfigPage4::add_clicked ()
   }
   new_one.category (std::string ());
   m_ruler_templates.insert (m_ruler_templates.begin () + m_current_template, new_one);
-  m_ruler_templates [m_current_template].title (geo::to_string (QObject::tr ("New Ruler")));
+  m_ruler_templates [m_current_template].title (tl::to_string (QObject::tr ("New Ruler")));
   update_list ();
   show ();
   double_clicked (0); // to edit the name
@@ -256,7 +255,7 @@ BEGIN_PROTECTED
 
   if (m_current_template >= 0 && m_current_template < int (m_ruler_templates.size ())) {
     if (! m_ruler_templates [m_current_template].category ().empty ()) {
-      throw tl::Exception (geo::to_string (tr ("This ruler is a built-in template and cannot be deleted")));
+      throw tl::Exception (tl::to_string (tr ("This ruler is a built-in template and cannot be deleted")));
     }
     m_ruler_templates.erase (m_ruler_templates.begin () + m_current_template);
     if (m_current_template > 0) {
@@ -303,7 +302,7 @@ RulerConfigPage4::update_list ()
   m_current_changed_enabled = false;
   mp_ui->template_list->clear ();
   for (std::vector <Template>::const_iterator t = m_ruler_templates.begin (); t != m_ruler_templates.end (); ++t) {
-    mp_ui->template_list->addItem (geo::to_qstring (t->title ()));
+    mp_ui->template_list->addItem (tl::to_qstring (t->title ()));
     if (! t->category ().empty ()) {
       QListWidgetItem *item = mp_ui->template_list->item (int (t - m_ruler_templates.begin ()));
       QFont font = item->font ();
@@ -335,10 +334,10 @@ RulerConfigPage4::double_clicked (QListWidgetItem *)
                                                QObject::tr ("Enter New Title"),
                                                QObject::tr ("New Title"),
                                                QLineEdit::Normal,
-                                               geo::to_qstring (m_ruler_templates [m_current_template].title ()),
+                                               tl::to_qstring (m_ruler_templates [m_current_template].title ()),
                                                &ok);
     if (ok) {
-      m_ruler_templates [m_current_template].title (geo::to_string (new_title));
+      m_ruler_templates [m_current_template].title (tl::to_string (new_title));
       update_list ();
       show ();
     }
@@ -348,9 +347,9 @@ RulerConfigPage4::double_clicked (QListWidgetItem *)
 void 
 RulerConfigPage4::show ()
 {
-  mp_ui->fmt_le->setText (geo::to_qstring (m_ruler_templates [m_current_template].fmt ()));
-  mp_ui->fmt_x_le->setText (geo::to_qstring (m_ruler_templates [m_current_template].fmt_x ()));
-  mp_ui->fmt_y_le->setText (geo::to_qstring (m_ruler_templates [m_current_template].fmt_y ()));
+  mp_ui->fmt_le->setText (tl::to_qstring (m_ruler_templates [m_current_template].fmt ()));
+  mp_ui->fmt_x_le->setText (tl::to_qstring (m_ruler_templates [m_current_template].fmt_x ()));
+  mp_ui->fmt_y_le->setText (tl::to_qstring (m_ruler_templates [m_current_template].fmt_y ()));
   
   mp_ui->style_cb->setCurrentIndex ((unsigned int) m_ruler_templates [m_current_template].style ());
   mp_ui->outline_cb->setCurrentIndex ((unsigned int) m_ruler_templates [m_current_template].outline ());
@@ -371,9 +370,9 @@ void
 RulerConfigPage4::commit ()
 {
   std::string fmt, fmt_x, fmt_y;
-  fmt = geo::to_string (mp_ui->fmt_le->text ());
-  fmt_x = geo::to_string (mp_ui->fmt_x_le->text ());
-  fmt_y = geo::to_string (mp_ui->fmt_y_le->text ());
+  fmt = tl::to_string (mp_ui->fmt_le->text ());
+  fmt_x = tl::to_string (mp_ui->fmt_x_le->text ());
+  fmt_y = tl::to_string (mp_ui->fmt_y_le->text ());
   m_ruler_templates [m_current_template].fmt (fmt);
   m_ruler_templates [m_current_template].fmt_x (fmt_x);
   m_ruler_templates [m_current_template].fmt_y (fmt_y);
