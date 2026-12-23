@@ -1,5 +1,4 @@
-#ifndef HDR_layRulerConverters
-#define HDR_layRulerConverters
+#pragma once
 
 #include <string>
 #include <vector>
@@ -54,5 +53,3 @@ struct TemplatesConverter
 };
 
 }
-
-#endif

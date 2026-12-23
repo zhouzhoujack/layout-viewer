@@ -1,5 +1,4 @@
-#ifndef HDR_antPlugin
-#define HDR_antPlugin
+#pragma once
 
 #include "layPlugin.h"
 #include "layPluginDeclaration.h"
@@ -64,5 +63,3 @@ private:
 };
 
 } // namespace lay
-
-#endif

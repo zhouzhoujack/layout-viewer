@@ -1,5 +1,4 @@
-#ifndef HDR_antPropertiesPage
-#define HDR_antPropertiesPage
+#pragma once
 
 #include "layPlugin.h"
 #include "layProperties.h"
@@ -45,5 +44,3 @@ private:
 };
 
 }
-
-#endif

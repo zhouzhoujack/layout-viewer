@@ -1,5 +1,4 @@
-#ifndef HDR_layRulerView
-#define HDR_layRulerView
+#pragma once
 
 #include "layRulerObject.h"
 #include "layViewObject.h"
@@ -42,7 +41,6 @@ public:
   {
     return mp_ruler;
   }
-
 private:
   RulerPlugin *mp_rulers;
   bool m_selected;
@@ -59,4 +57,3 @@ private:
 
 }
 
-#endif

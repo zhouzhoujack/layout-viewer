@@ -1,5 +1,4 @@
-#ifndef HDR_antObject
-#define HDR_antObject
+#pragma once
 
 #include "detail/geoUserObject.h"
 #include "detail/geoTrans.h"
@@ -114,7 +113,6 @@ public:
   {
     return !operator== (d);
   }
-
   /**
    *  @brief Equality check
    *  This is the generic equality that involves an other object
@@ -688,5 +686,4 @@ private:
 
 }
 
-#endif
 

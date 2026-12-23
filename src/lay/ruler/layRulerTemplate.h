@@ -1,5 +1,4 @@
-#ifndef HDR_antTemplate
-#define HDR_antTemplate
+#pragma once
 
 #include "layRulerObject.h"
 #include "laySnap.h"
@@ -71,7 +70,6 @@ public:
   {
     return m_category;
   }
-
   /**
    *  @brief Sets the category string
    */
@@ -397,5 +395,4 @@ private:
 
 }
 
-#endif
 

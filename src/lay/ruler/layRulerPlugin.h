@@ -1,5 +1,4 @@
-#ifndef HDR_antService
-#define HDR_antService
+#pragma once
 
 #include "layEditorServiceBase.h"
 #include "detail/utilsEvents.h"
@@ -43,7 +42,6 @@ public:
   {
     next_valid ();
   }
-
   AnnotationIterator ()
     : m_current (), m_end ()
   {
@@ -576,5 +574,4 @@ private:
 
 }
 
-#endif
 
