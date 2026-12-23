@@ -15,8 +15,9 @@ class GDS2FormatDeclaration
   : public db::StreamFormatDeclaration
 {
 public:
-    GDS2FormatDeclaration():StreamFormatDeclaration(){
-        LOGI << "init GDS2FormatDeclaration";
+    GDS2FormatDeclaration(): StreamFormatDeclaration()
+    {
+        LOGD << "init GDS2FormatDeclaration";
     }
 
   virtual std::string format_name () const { return "GDS2"; }

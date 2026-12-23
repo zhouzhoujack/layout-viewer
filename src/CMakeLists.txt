@@ -55,4 +55,5 @@ message(${CMAKE_SOURCE_DIR})
 
 target_link_libraries(layout-viewer PRIVATE
   lay
+  tl
 )

@@ -17,6 +17,6 @@ constexpr const char* cfg_ruler_grid_micron      = "grid-micron";
 constexpr const char* cfg_ruler_templates        = "ruler-templates";
 constexpr const char* cfg_current_ruler_template = "current-ruler-template";
 
-}
+}   // namespace lay
 
 

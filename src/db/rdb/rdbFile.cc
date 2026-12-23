@@ -109,7 +109,7 @@ rdb::Database::save (const std::string &fn)
   make_rdb_structure (this).write (os, *this); 
   set_filename (fn);
 
-  LOGI << "Saved RDB to " << fn;
+  LOGD << "Saved RDB to " << fn;
 }
 
 // -------------------------------------------------------------

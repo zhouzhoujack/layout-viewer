@@ -366,7 +366,7 @@ RedrawThreadWorker::perform_task (tl::Task *task)
           m_layer = li.layer_index;
        
           if (toolkit::logkit::verbosity () >= 40) {
-            LOGI << geo::to_string (QObject::tr ("Drawing layer: ")) << mp_layout->get_properties (m_layer).name;
+            LOGD << geo::to_string (QObject::tr ("Drawing layer: ")) << mp_layout->get_properties (m_layer).name;
           }
           tl::SelfTimer timer (toolkit::logkit::verbosity () >= 41, geo::to_string (QObject::tr ("Drawing layer")));
 
@@ -392,7 +392,7 @@ RedrawThreadWorker::perform_task (tl::Task *task)
 
           //  if no specific layer is assigned, draw cell boxes with the style given
           if (toolkit::logkit::verbosity () >= 40) {
-            LOGI << geo::to_string (QObject::tr ("Drawing custom frames"));
+            LOGD << geo::to_string (QObject::tr ("Drawing custom frames"));
           }
           tl::SelfTimer timer (toolkit::logkit::verbosity () >= 41, geo::to_string (QObject::tr ("Drawing frames")));
 
@@ -417,7 +417,7 @@ RedrawThreadWorker::perform_task (tl::Task *task)
 
     //  draw the bounding boxes
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << geo::to_string (QObject::tr ("Drawing frames and guiding shapes"));
+      LOGD << geo::to_string (QObject::tr ("Drawing frames and guiding shapes"));
     }
     tl::SelfTimer timer (toolkit::logkit::verbosity () >= 41, geo::to_string (QObject::tr ("Drawing frames and guiding shapes")));
 
@@ -573,7 +573,7 @@ RedrawThreadWorker::perform_task (tl::Task *task)
 
     //  draw the decorations
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << geo::to_string (QObject::tr ("Drawing decorations"));
+      LOGD << geo::to_string (QObject::tr ("Drawing decorations"));
     }
     tl::SelfTimer timer (toolkit::logkit::verbosity () >= 41, geo::to_string (QObject::tr ("Drawing decorations")));
 
@@ -627,7 +627,7 @@ RedrawThreadWorker::perform_task (tl::Task *task)
 
   if (toolkit::logkit::verbosity () >= 30) {
     for (cell_cache_t::iterator cc = m_cell_cache.begin(); cc != m_cell_cache.end (); ++cc) {
-      LOGI << "Cell cache: " << mp_layout->cell_name(cc->first.ci) << " (" << cc->first.nlevels << ":" << cc->first.trans.to_string() << ") " 
+      LOGD << "Cell cache: " << mp_layout->cell_name(cc->first.ci) << " (" << cc->first.nlevels << ":" << cc->first.trans.to_string() << ") " 
                << cc->second.fill->width() << " x " << cc->second.fill->height() << " -> " << cc->second.hits << " hits";
     }
   }
@@ -2090,7 +2090,7 @@ RedrawThreadWorker::iterate_variants (const std::vector <geo::Box> &redraw_regio
     m_from_level = fl;
 
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << geo::to_string (QObject::tr ("Cell variant cache hits/misses: ")) << m_cache_hits << "/" << m_cache_misses;
+      LOGD << geo::to_string (QObject::tr ("Cell variant cache hits/misses: ")) << m_cache_hits << "/" << m_cache_misses;
     }
 
   } else {

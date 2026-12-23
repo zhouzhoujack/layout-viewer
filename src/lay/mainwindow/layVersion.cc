@@ -41,15 +41,12 @@ const char* Version::about_text()
 
 void Version::set_exe_name(const char* s)
 {
-
     s_exe_name = s;
 }
 
 void Version::set_name(const char* s)
 {
-
     s_name = s;
-    LOGI << "app name: " << s;
 }
 
 void Version::set_version(const char* s)

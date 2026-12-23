@@ -2298,7 +2298,7 @@ hier_clusters<T>::do_build (cell_clusters_box_converter<T> &cbc, const db::Layou
   }
 
   if (toolkit::logkit::verbosity () >= m_base_verbosity + 20) {
-    LOGI << "Cluster build cache statistics (instance to instance cache): size=" << instance_interaction_cache.size () << ", hits=" << instance_interaction_cache.hits () << ", misses=" << instance_interaction_cache.misses ();
+    LOGD << "Cluster build cache statistics (instance to instance cache): size=" << instance_interaction_cache.size () << ", hits=" << instance_interaction_cache.hits () << ", misses=" << instance_interaction_cache.misses ();
   }
 }
 
@@ -2308,7 +2308,7 @@ hier_clusters<T>::build_local_cluster (const db::Layout &layout, const db::Cell 
 {
   std::string msg = tl::to_string (tr ("Computing local clusters for cell: ")) + std::string (layout.cell_name (cell.cell_index ()));
   if (toolkit::logkit::verbosity () >= m_base_verbosity + 20) {
-    LOGI << msg;
+    LOGD << msg;
   }
   tl::SelfTimer timer (toolkit::logkit::verbosity () > m_base_verbosity + 20, msg);
 
@@ -2409,7 +2409,7 @@ hier_clusters<T>::build_hier_connections (cell_clusters_box_converter<T> &cbc, c
 {
   std::string msg = tl::to_string (tr ("Computing hierarchical clusters for cell: ")) + std::string (layout.cell_name (cell.cell_index ()));
   if (toolkit::logkit::verbosity () >= m_base_verbosity + 20) {
-    LOGI << msg;
+    LOGD << msg;
   }
   tl::SelfTimer timer (toolkit::logkit::verbosity () > m_base_verbosity + 20, msg);
 
@@ -2493,7 +2493,7 @@ hier_clusters<T>::build_hier_connections (cell_clusters_box_converter<T> &cbc, c
   rec->finish_cluster_to_instance_interactions ();
 
   if (toolkit::logkit::verbosity () >= m_base_verbosity + 20) {
-    LOGI << "Cluster build cache statistics (instance to shape cache): size=" << rec->cluster_cache_size () << ", hits=" << rec->cluster_cache_hits () << ", misses=" << rec->cluster_cache_misses ();
+    LOGD << "Cluster build cache statistics (instance to shape cache): size=" << rec->cluster_cache_size () << ", hits=" << rec->cluster_cache_hits () << ", misses=" << rec->cluster_cache_misses ();
   }
 
   rec.reset (0);

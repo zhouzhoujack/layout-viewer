@@ -43,7 +43,7 @@ RedrawThread::~RedrawThread ()
 void RedrawThread::layout_changed ()
 {
   if (is_running () && toolkit::logkit::verbosity () >= 30) {
-    LOGI << geo::to_string (QObject::tr ("Layout changed: redraw thread stopped"));
+    LOGD << geo::to_string (QObject::tr ("Layout changed: redraw thread stopped"));
   }
 
   //  if something changed on the layouts we observe, stop the redraw thread
@@ -208,7 +208,7 @@ RedrawThread::do_start (bool clear, const geo::Vector *shift_vector, const std::
 
   {
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << geo::to_string (QObject::tr ("Preparing to draw"));
+      LOGD << geo::to_string (QObject::tr ("Preparing to draw"));
     }
     tl::SelfTimer timer (toolkit::logkit::verbosity () >= 41, geo::to_string (QObject::tr ("Preparing to draw")));
 

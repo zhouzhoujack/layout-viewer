@@ -264,10 +264,10 @@ Salt::remove_grain (const SaltGrain &grain)
   emit collections_about_to_change ();
 
   QString name = geo::to_qstring (grain.name ());
-  LOGI << QObject::tr ("Removing package '%1' ..").arg (name);
+  LOGD << QObject::tr ("Removing package '%1' ..").arg (name);
   bool res = remove_from_collection (m_root, grain.name ());
   if (res) {
-    LOGI << QObject::tr ("Package '%1' removed.").arg (name);
+    LOGD << QObject::tr ("Package '%1' removed.").arg (name);
   } else {
     LOGW << QObject::tr ("Failed to remove package '%1'.").arg (name);
   }
@@ -389,7 +389,7 @@ Salt::create_grain (const SaltGrain &templ, SaltGrain &target)
     tl_assert (coll != 0);
   }
 
-  LOGI << QObject::tr ("Installing package '%1' ..").arg (geo::to_qstring (target.name ()));
+  LOGD << QObject::tr ("Installing package '%1' ..").arg (geo::to_qstring (target.name ()));
 
   QDir target_dir (geo::to_qstring (coll->path ()));
 
@@ -434,13 +434,13 @@ Salt::create_grain (const SaltGrain &templ, SaltGrain &target)
     if (templ.path ()[0] != ':') {
 
       //  if the template represents an actual folder, use the files from there
-      LOGI << QObject::tr ("Copying package from '%1' to '%2' ..").arg (geo::to_qstring (templ.path ())).arg (geo::to_qstring (target.path ()));
+      LOGD << QObject::tr ("Copying package from '%1' to '%2' ..").arg (geo::to_qstring (templ.path ())).arg (geo::to_qstring (target.path ()));
       res = tl::cp_dir_recursive (templ.path (), target.path ());
 
     } else {
 
       //  if the template represents a resource path, use the files from there
-      LOGI << QObject::tr ("Installing package from resource '%1' to '%2' ..").arg (geo::to_qstring (templ.path ())).arg (geo::to_qstring (target.path ()));
+      LOGD << QObject::tr ("Installing package from resource '%1' to '%2' ..").arg (geo::to_qstring (templ.path ())).arg (geo::to_qstring (target.path ()));
       res = ResourceDir (geo::to_qstring (templ.path ())).copy_to (QDir (geo::to_qstring (target.path ())));
 
     }
@@ -450,7 +450,7 @@ Salt::create_grain (const SaltGrain &templ, SaltGrain &target)
     if (templ.url ().find ("http:") == 0 || templ.url ().find ("https:") == 0) {
 
       //  otherwise download from the URL
-      LOGI << QObject::tr ("Downloading package from '%1' to '%2' ..").arg (geo::to_qstring (templ.url ())).arg (geo::to_qstring (target.path ()));
+      LOGD << QObject::tr ("Downloading package from '%1' to '%2' ..").arg (geo::to_qstring (templ.url ())).arg (geo::to_qstring (target.path ()));
       res = tl::WebDAVObject::download (templ.url (), target.path ());
 
     } else {
@@ -462,7 +462,7 @@ Salt::create_grain (const SaltGrain &templ, SaltGrain &target)
         src = geo::to_string (QFileInfo (url.toLocalFile ()).absoluteFilePath ());
       }
 
-      LOGI << QObject::tr ("Copying package from '%1' to '%2' ..").arg (geo::to_qstring (src)).arg (geo::to_qstring (target.path ()));
+      LOGD << QObject::tr ("Copying package from '%1' to '%2' ..").arg (geo::to_qstring (src)).arg (geo::to_qstring (target.path ()));
       res = tl::cp_dir_recursive (src, target.path ());
 
     }
@@ -473,7 +473,7 @@ Salt::create_grain (const SaltGrain &templ, SaltGrain &target)
 
   if (res) {
 
-    LOGI << QObject::tr ("Package '%1' installed").arg (geo::to_qstring (target.name ()));
+    LOGD << QObject::tr ("Package '%1' installed").arg (geo::to_qstring (target.name ()));
     target.set_installed_time (QDateTime::currentDateTime ());
     target.save ();
 

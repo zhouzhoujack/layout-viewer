@@ -567,7 +567,7 @@ TilingProcessorWorker::do_perform (const TilingProcessorTask *tile_task)
   eval.define_function ("_count", new TilingProcessorCountFunction (mp_job->processor ()));
 
   if (toolkit::logkit::verbosity () >= (mp_job->has_tiles () ? 20 : 10)) {
-    LOGI << "TilingProcessor: script #" << (tile_task->script_index () + 1) << ", tile " << tile_task->tile_desc ();
+    LOGD << "TilingProcessor: script #" << (tile_task->script_index () + 1) << ", tile " << tile_task->tile_desc ();
   }
 
   tl::SelfTimer timer (toolkit::logkit::verbosity () >= (mp_job->has_tiles () ? 21 : 11), "Elapsed time");

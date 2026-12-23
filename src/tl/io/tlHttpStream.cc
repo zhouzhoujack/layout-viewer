@@ -163,7 +163,7 @@ InputHttpStreamPrivateData::read (char *b, size_t n)
 
         std::string em = tl::to_string (QObject::tr ("Request creation failed"));
         if (toolkit::logkit::verbosity() >= 30) {
-            LOGI << "HTTP request creation failed";
+            LOGD << "HTTP request creation failed";
         }
 
         throw HttpErrorException (em, 0, m_url);
@@ -173,7 +173,7 @@ InputHttpStreamPrivateData::read (char *b, size_t n)
         //  throw an error
         std::string em = tl::to_string (mp_reply->attribute (QNetworkRequest::HttpReasonPhraseAttribute).toString ());
         if (toolkit::logkit::verbosity() >= 30) {
-            LOGI << "HTTP response error: " << em;
+            LOGD << "HTTP response error: " << em;
         }
 
         int ec = mp_reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
@@ -212,7 +212,7 @@ InputHttpStreamPrivateData::read (char *b, size_t n)
     QByteArray data = mp_reply->read (n);
     memcpy (b, data.constData (), data.size ());
     if (toolkit::logkit::verbosity() >= 40) {
-        LOGI << "HTTP response data read: " << data.constData ();
+        LOGD << "HTTP response data read: " << data.constData ();
     }
     return data.size ();
 }
@@ -235,7 +235,7 @@ InputHttpStreamPrivateData::finished (QNetworkReply *reply)
 #if QT_VERSION >= 0x40800
         const QList<QNetworkReply::RawHeaderPair> &raw_headers = reply->rawHeaderPairs ();
         for (QList<QNetworkReply::RawHeaderPair>::const_iterator h = raw_headers.begin (); h != raw_headers.end (); ++h) {
-            LOGI << "HTTP response header: " << h->first.constData () << ": " << h->second.constData ();
+            LOGD << "HTTP response header: " << h->first.constData () << ": " << h->second.constData ();
         }
 #endif
     }
@@ -245,7 +245,7 @@ InputHttpStreamPrivateData::finished (QNetworkReply *reply)
 
         m_url = tl::to_string (redirect_target.toString ());
         if (toolkit::logkit::verbosity() >= 30) {
-            LOGI << "HTTP redirect to: " << m_url;
+            LOGD << "HTTP redirect to: " << m_url;
         }
 
         close ();
@@ -276,7 +276,7 @@ InputHttpStreamPrivateData::issue_request (const QUrl &url)
 
     QNetworkRequest request (url);
     if (toolkit::logkit::verbosity() >= 30) {
-        LOGI << "HTTP request URL: " << url.toString ().toUtf8 ().constData ();
+        LOGD << "HTTP request URL: " << url.toString ().toUtf8 ().constData ();
     }
     for (std::map<std::string, std::string>::const_iterator h = m_headers.begin (); h != m_headers.end (); ++h) {
         request.setRawHeader (QByteArray (h->first.c_str ()), QByteArray (h->second.c_str ()));
@@ -291,10 +291,10 @@ InputHttpStreamPrivateData::issue_request (const QUrl &url)
 #endif
 
     if (toolkit::logkit::verbosity() >= 40) {
-        LOGI << "HTTP request: " << m_request.constData ();
+        LOGD << "HTTP request: " << m_request.constData ();
         const QList<QByteArray> &raw_headers = request.rawHeaderList ();
         for (QList<QByteArray>::const_iterator h = raw_headers.begin (); h != raw_headers.end (); ++h) {
-            LOGI << "HTTP request header: " << h->constData () << ": " << request.rawHeader (*h).constData ();
+            LOGD << "HTTP request header: " << h->constData () << ": " << request.rawHeader (*h).constData ();
         }
     }
 
@@ -309,7 +309,7 @@ InputHttpStreamPrivateData::issue_request (const QUrl &url)
         // mp_active_reply.reset (s_network_manager->sendCustomRequest (request, m_request));
     } else {
         if (toolkit::logkit::verbosity() >= 40) {
-            LOGI << "HTTP request data: " << m_data.constData ();
+            LOGD << "HTTP request data: " << m_data.constData ();
         }
         mp_buffer = new QBuffer (&m_data);
         // mp_active_reply.reset (s_network_manager->sendCustomRequest (request, m_request, mp_buffer));

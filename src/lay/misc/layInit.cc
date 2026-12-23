@@ -69,7 +69,7 @@ static PluginDescriptor do_load_plugin (const std::string &pp)
     }
   }
 
-  LOGI << "Loaded plugin '" << pp << "'";
+  LOGD << "Loaded plugin '" << pp << "'";
 
   return desc;
 }
@@ -91,7 +91,7 @@ void init (const std::vector<std::string> &_paths)
 
   if (paths.empty ()) {
     //  nothing to do
-    LOGI << geo::to_string (tr ("No lay_plugins loaded - no path given"));
+    LOGD << geo::to_string (tr ("No lay_plugins loaded - no path given"));
     return;
   }
 
@@ -104,7 +104,7 @@ void init (const std::vector<std::string> &_paths)
     std::string pp = tl::combine_path (*p, lay_plugin_dir);
 
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Scanning for lay plugins: " << pp;
+      LOGD << "Scanning for lay plugins: " << pp;
     }
 
     std::vector<std::string> ee = tl::dir_entries (pp, true, false);

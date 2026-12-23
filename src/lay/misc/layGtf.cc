@@ -141,7 +141,7 @@ dump_children (QObject *obj, int level = 0)
   info += " (";
   info += obj->metaObject ()->className ();
   info += geo::sprintf(") - %p", (size_t)obj);
-  LOGI << info;
+  LOGD << info;
   for (QObjectList::const_iterator child = children.begin (); child != children.end (); ++child) {
     if (is_widget (*child)) {
       dump_children (*child, level + 1);
@@ -154,13 +154,13 @@ dump_widget_tree ()
 {
   QWidgetList tl_widgets = QApplication::topLevelWidgets (); 
 
-  LOGI << geo::to_string (QObject::tr ("Widget tree:"));
+  LOGD << geo::to_string (QObject::tr ("Widget tree:"));
   for (QWidgetList::const_iterator tl = tl_widgets.begin (); tl != tl_widgets.end (); ++tl) { 
     if (is_widget (*tl)) {
       dump_children (*tl); 
     }
   }
-  LOGI << "";
+  LOGD << "";
 }
 
 static bool extract_widget_path (geo::Extractor &x, std::string &name, std::string &cls, int &nwidget)
@@ -1561,7 +1561,7 @@ Recorder::eventFilter (QObject *object, QEvent *event)
         for (QWidget *w = rec; w != 0; w = w->parentWidget ()) {
           QApplication::instance ()->sendEvent (w, &event);
           if (event.isAccepted ()) {
-            LOGI << geo::to_string (QObject::tr ("Probed widget ")) << widget_to_path (w);
+            LOGD << geo::to_string (QObject::tr ("Probed widget ")) << widget_to_path (w);
             return true;
           }
         } 
@@ -1571,7 +1571,7 @@ Recorder::eventFilter (QObject *object, QEvent *event)
           geo::Variant p = probe_std (w);
           if (! p.is_nil ()) {
             probe (w, p);
-            LOGI << geo::to_string (QObject::tr ("Probed widget ")) << widget_to_path (w);
+            LOGD << geo::to_string (QObject::tr ("Probed widget ")) << widget_to_path (w);
             return true;
           }
         } 
@@ -1697,7 +1697,7 @@ Player::timer ()
         std::ostringstream info;
         info.imbue (std::locale ("C"));
         m_events [m_playing_index]->write (info, false /*no endl*/); 
-        LOGI << m_events [m_playing_index]->xml_line () << ": " << info.str ();
+        LOGD << m_events [m_playing_index]->xml_line () << ": " << info.str ();
       }
       m_events [m_playing_index++]->issue_event ();
     } catch (tl::Exception &ex) {

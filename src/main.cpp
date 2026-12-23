@@ -1,16 +1,19 @@
-#include <QApplication>
-
 #include "layAppInfo.h"
 #include "layApplication.h"
 #include "layMainWindow.h"
 #include "laySignalHandler.h"
 #include "layVersion.h"
 
+#include "tlLog.h"
+
 int main(int argc, char* argv[])
 {
+    toolkit::logkit::verbosity(100);
+
     int result = 0;
 
     lay::Version::set_name(prg_name);
+    LOGD << "Starting application: " << prg_name;
 
     std::unique_ptr<lay::ApplicationBase> app;
     app.reset(new lay::GuiApplication(argc, argv));

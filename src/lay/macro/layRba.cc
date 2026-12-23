@@ -1856,7 +1856,7 @@ RubyInterpreter::initialize (int &main_argc, char **main_argv, int (*main_func) 
           std::string path_file = tl::combine_path (inst_dir, ".ruby-paths.txt");
           if (tl::file_exists (path_file)) {
 
-            LOGI << tl::to_string (tr ("Reading Ruby path from ")) << path_file;
+            LOGD << tl::to_string (tr ("Reading Ruby path from ")) << path_file;
 
             tl::InputStream path_file_stream (path_file);
             std::string path_file_text = path_file_stream.read_all ();

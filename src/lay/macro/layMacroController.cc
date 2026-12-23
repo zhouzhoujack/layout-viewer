@@ -435,7 +435,7 @@ MacroController::sync_implicit_macros (bool ask_before_autorun)
 
     for (std::vector<lym::MacroCollection *>::iterator m = folders_to_delete.begin (); m != folders_to_delete.end (); ++m) {
       if (toolkit::logkit::verbosity () >= 20) {
-        LOGI << "Removing macro folder " << (*m)->path () << ", category '" << (*m)->category () << "' because no longer in use";
+        LOGD << "Removing macro folder " << (*m)->path () << ", category '" << (*m)->category () << "' because no longer in use";
       }
       root->erase (*m);
     }
@@ -453,7 +453,7 @@ MacroController::sync_implicit_macros (bool ask_before_autorun)
       }
 
       if (toolkit::logkit::verbosity () >= 20) {
-        LOGI << "Adding macro folder " << p->path << ", category '" << p->cat << "' for '" << p->description << "'";
+        LOGD << "Adding macro folder " << p->path << ", category '" << p->cat << "' for '" << p->description << "'";
       }
 
       //  Add the folder. Note: it may happen that a macro folder for the tech specific macros already exists in
@@ -847,7 +847,7 @@ MacroController::sync_file_watcher ()
 void
 MacroController::sync_files ()
 {
-  LOGI << tl::to_string (tr ("Detected file system change in macro folders - updating"));
+  LOGD << tl::to_string (tr ("Detected file system change in macro folders - updating"));
   lym::MacroCollection::root ().reload (true /*safe*/);
 }
 

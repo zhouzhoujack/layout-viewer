@@ -93,26 +93,26 @@ MemStatisticsCollector::print ()
 
   if (m_detailed) {
 
-    LOGI << "Memory usage per type:";
+    LOGD << "Memory usage per type:";
     for (std::map<const std::type_info *, std::pair<size_t, size_t> >::const_iterator t = m_per_type.begin (); t != m_per_type.end (); ++t) {
-      LOGI << "  " << demangle (t->first->name ()) << ": " << t->second.first << " (used) " << t->second.second << " (reqd)";
+      LOGD << "  " << demangle (t->first->name ()) << ": " << t->second.first << " (used) " << t->second.second << " (reqd)";
     }
 
-    LOGI << "Memory usage per category:";
+    LOGD << "Memory usage per category:";
     for (std::map<std::pair<purpose_t, int>, std::pair<size_t, size_t> >::const_iterator t = m_per_cat.begin (); t != m_per_cat.end (); ++t) {
-      LOGI << "  " << p2s[t->first.first] << "[" << t->first.second << "]: " << t->second.first << " (used) " << t->second.second << " (reqd)";
+      LOGD << "  " << p2s[t->first.first] << "[" << t->first.second << "]: " << t->second.first << " (used) " << t->second.second << " (reqd)";
     }
 
   }
 
-  LOGI << "Memory usage per master category:";
+  LOGD << "Memory usage per master category:";
   std::pair<size_t, size_t> tot;
   for (std::map<purpose_t, std::pair<size_t, size_t> >::const_iterator t = m_per_purpose.begin (); t != m_per_purpose.end (); ++t) {
-    LOGI << "  " << p2s[t->first] << ": " << t->second.first << " (used) " << t->second.second << " (reqd)";
+    LOGD << "  " << p2s[t->first] << ": " << t->second.first << " (used) " << t->second.second << " (reqd)";
     tot.first += t->second.first;
     tot.second += t->second.second;
   }
-  LOGI << "  Total          : " << tot.first << " (used) " << tot.second << " (reqd)";
+  LOGD << "  Total          : " << tot.first << " (used) " << tot.second << " (reqd)";
 }
 
 void

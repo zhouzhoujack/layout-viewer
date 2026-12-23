@@ -22,7 +22,7 @@ void TextProgress::update_progress (geo::Progress *progress)
 
   std::string text = progress->desc ();
   if (m_progress_text != text && toolkit::logkit::verbosity () >= m_verbosity) {
-    LOGI << text << " ..";
+    LOGD << text << " ..";
     m_progress_text = text;
   }
 
@@ -32,7 +32,7 @@ void TextProgress::update_progress (geo::Progress *progress)
   }
 
   if (m_progress_value != value && toolkit::logkit::verbosity () >= m_verbosity) {
-    LOGI << ".. " << value;
+    LOGD << ".. " << value;
     m_progress_value = value;
   }
 }

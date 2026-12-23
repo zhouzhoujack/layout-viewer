@@ -111,7 +111,7 @@ bool Macro::del ()
 {
   if (m_is_file) {
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Deleting macro " << path ();
+      LOGD << "Deleting macro " << path ();
     }
     QFile f (tl::to_qstring (path ()));
     return f.remove ();
@@ -179,7 +179,7 @@ static tl::XMLStruct<lym::Macro> xml_struct ("klayout-macro",
 void Macro::save_to (const std::string &path)
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Saving macro to " << path;
+    LOGD << "Saving macro to " << path;
   }
 
   tl::OutputStream os (path, tl::OutputStream::OM_Plain, true /*as text*/);
@@ -210,7 +210,7 @@ void Macro::load_from (const std::string &fn)
     const std::string &path = f.second;
 
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Loading macro from " << path;
+      LOGD << "Loading macro from " << path;
     }
 
     m_autorun = m_autorun_default;
@@ -246,7 +246,7 @@ void Macro::load_from_string (const std::string &text, const std::string &url)
   m_format = NoFormat;
 
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Loading macro from " << url;
+    LOGD << "Loading macro from " << url;
   }
 
   if (format_from_suffix (tl::to_string (QUrl (tl::to_qstring (url)).path ()), m_interpreter, m_dsl_interpreter, m_autorun_default, m_format)) {
@@ -436,7 +436,7 @@ bool Macro::rename (const std::string &n)
   if (m_is_file && parent ()) {
     std::string suffix = suffix_for_format (m_interpreter, m_dsl_interpreter, m_format);
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Renaming macro " << path () << " to " << n;
+      LOGD << "Renaming macro " << path () << " to " << n;
     }
     QFile f (tl::to_qstring (path ()));
     if (! f.rename (QFileInfo (QDir (tl::to_qstring (parent ()->path ())), tl::to_qstring (n + suffix)).filePath ())) {
@@ -1002,7 +1002,7 @@ bool Macro::can_run () const
 int Macro::run () const
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << tl::to_string (tr ("Running macro ")) << path ();
+    LOGD << tl::to_string (tr ("Running macro ")) << path ();
   }
 
   try {
@@ -1237,14 +1237,14 @@ MacroCollection::add_folder (const std::string &description, const std::string &
       if (! force_create) {
 
         if (toolkit::logkit::verbosity () >= 20) {
-          LOGI << "Folder does not exist - skipping: " << path;
+          LOGD << "Folder does not exist - skipping: " << path;
         }
         return 0;
 
       } else {
 
         if (toolkit::logkit::verbosity () >= 20) {
-          LOGI << "Folder does not exist yet - trying to create it: " << path;
+          LOGD << "Folder does not exist yet - trying to create it: " << path;
         }
         if (! QDir::root ().mkpath (file_info.absoluteFilePath ())) {
           if (toolkit::logkit::verbosity () >= 10) {
@@ -1280,7 +1280,7 @@ MacroCollection::add_folder (const std::string &description, const std::string &
     if (! readonly && ! file_info.isWritable ()) {
       readonly = true;
       if (toolkit::logkit::verbosity () >= 20) {
-        LOGI << "Folder is read-only: " << path;
+        LOGD << "Folder is read-only: " << path;
       }
     }
 
@@ -1327,7 +1327,7 @@ namespace {
 void MacroCollection::scan (const std::string &path)
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Scanning macro path " << path << " (readonly=" << m_readonly << ")";
+    LOGD << "Scanning macro path " << path << " (readonly=" << m_readonly << ")";
   }
 
   if (! path.empty () && path[0] == ':') {
@@ -1559,7 +1559,7 @@ void MacroCollection::save ()
 bool MacroCollection::rename (const std::string &n)
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Renaming macro folder " << path () << " to " << n;
+    LOGD << "Renaming macro folder " << path () << " to " << n;
   }
   QFile f (tl::to_qstring (path ()));
   begin_changes ();
@@ -1688,7 +1688,7 @@ bool MacroCollection::add (lym::Macro *m)
 bool MacroCollection::del ()
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Deleting macro folder " << path ();
+    LOGD << "Deleting macro folder " << path ();
   }
   return QDir ().rmdir (tl::to_qstring (path ()));
 }

@@ -244,7 +244,7 @@ Timer::memory_size ()
 void
 SelfTimer::start_report () const
 {
-  LOGI << m_desc << ": " << tl::to_string (tr ("started"));
+  LOGD << m_desc << ": " << tl::to_string (tr ("started"));
 }
 
 void
@@ -252,14 +252,14 @@ SelfTimer::report () const
 {
   size_t memsize = memory_size ();
 
-  LOGI << m_desc << ": " << sec_user () << " (user) "
+  LOGD << m_desc << ": " << sec_user () << " (user) "
            << sec_sys () << " (sys) "
            << sec_wall () << " (wall)" << toolkit::logkit::noendl;
 
   if (memsize > 0) {
-    LOGI << " " << tl::sprintf ("%.2fM", double (memsize) / (1024.0 * 1024.0)) << " (mem)";
+    LOGD << " " << tl::sprintf ("%.2fM", double (memsize) / (1024.0 * 1024.0)) << " (mem)";
   } else {
-    LOGI << "";
+    LOGD << "";
   }
 }
 

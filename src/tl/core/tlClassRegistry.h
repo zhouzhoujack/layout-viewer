@@ -80,7 +80,7 @@ public:
     mp_node = instance->insert (inst, owned, position, name);
     
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << "Registered object '" << name << "' with priority " << position;
+      LOGD << "Registered object '" << name << "' with priority " << position;
     }
   }
 

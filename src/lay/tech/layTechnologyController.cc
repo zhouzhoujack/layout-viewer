@@ -577,7 +577,7 @@ TechnologyController::rescan (geo::Technologies &technologies)
       try {
 
         if (toolkit::logkit::verbosity () >= 20) {
-          LOGI << "Auto-importing technology from " << geo::to_string (*lf);
+          LOGD << "Auto-importing technology from " << geo::to_string (*lf);
         }
 
         geo::Technology t;

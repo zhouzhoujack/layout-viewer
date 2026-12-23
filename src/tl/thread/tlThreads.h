@@ -1,11 +1,10 @@
 #pragma once
 
-
 #include "tlCommon.h"
 
 #include <limits>
 
-#if defined(HAVE_QT) && !defined(HAVE_PTHREADS)
+#if defined(HAVE_QT)
 #  include <QMutex>
 #  include <QWaitCondition>
 #  include <QThread>
@@ -24,7 +23,7 @@ namespace tl
  *  available.
  */
 
-#if defined(HAVE_QT) && !defined(HAVE_PTHREADS)
+#if defined(HAVE_QT)
 
 class TL_PUBLIC Mutex
   : public QMutex
@@ -54,7 +53,7 @@ private:
  *  available.
  */
 
-#if defined(HAVE_QT) && !defined(HAVE_PTHREADS)
+#if defined(HAVE_QT)
 
 class TL_PUBLIC WaitCondition
   : public QWaitCondition
@@ -107,7 +106,7 @@ private:
 };
 
 
-#if defined(HAVE_QT) && !defined(HAVE_PTHREADS)
+#if defined(HAVE_QT)
 
 class Thread
   : public QThread
@@ -158,7 +157,7 @@ private:
  *  available.
  */
 
-#if defined(HAVE_QT) && !defined(HAVE_PTHREADS)
+#if defined(HAVE_QT)
 
 template <class T>
 class ThreadStorage

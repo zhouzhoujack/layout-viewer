@@ -392,7 +392,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
   tl::SelfTimer timer (toolkit::logkit::verbosity () >= 11, tl::to_string (tr ("Cell mapping")));
 
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Cell mapping - first step: mapping instance count and instance identity";
+    LOGD << "Cell mapping - first step: mapping instance count and instance identity";
   }
 
   clear ();
@@ -437,7 +437,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
         for (std::multimap<size_t, db::cell_index_type>::const_iterator bb = b; bb != cm_b.end () && bb->first == w; ++bb) {
           ++nb;
         }
-        LOGI << "Multiplicity group (" << w << " instances) - " << na << " vs. " << nb << " cells";
+        LOGD << "Multiplicity group (" << w << " instances) - " << na << " vs. " << nb << " cells";
       }
 
       unsigned int g = 0;
@@ -478,7 +478,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
         }
 
         if (toolkit::logkit::verbosity () >= 40) {
-          LOGI << "Checked cell " << layout_a.cell_name (a->second) << ": " << candidates [a->second].size () << " candidates remaining.";
+          LOGD << "Checked cell " << layout_a.cell_name (a->second) << ": " << candidates [a->second].size () << " candidates remaining.";
         }
           
         ++a;
@@ -500,7 +500,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
   }
 
   if (toolkit::logkit::verbosity () >= 40) {
-    LOGI << "Mapping candidates:";
+    LOGD << "Mapping candidates:";
     dump_mapping (candidates, layout_a, layout_b);
   }
     
@@ -517,7 +517,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
     ++iteration;
 
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Cell mapping - iteration " << iteration << ": cross-instance cone reduction";
+      LOGD << "Cell mapping - iteration " << iteration << ": cross-instance cone reduction";
     }
 
     // This map stores that layout_b cells with the corresponding layout_a cell for such cells which 
@@ -534,12 +534,12 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
         refined_cand.insert (refined_cand.end (), cand->second.begin (), cand->second.end ());
 
         if (toolkit::logkit::verbosity () >= 50) {
-          LOGI << "--- Cell: " << layout_a.cell_name (cand->first);
-          LOGI << "Before reduction: " << toolkit::logkit::noendl; 
+          LOGD << "--- Cell: " << layout_a.cell_name (cand->first);
+          LOGD << "Before reduction: " << toolkit::logkit::noendl; 
           for (size_t i = 0; i < refined_cand.size (); ++i) { 
-            LOGI << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+            LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
           } 
-          LOGI << "";
+          LOGD << "";
         }
 
         std::set<db::cell_index_type> callers;
@@ -563,12 +563,12 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
               }
 
               if (toolkit::logkit::verbosity () >= 50 && cout != refined_cand.end ()) {
-                LOGI << "Reduction because of caller mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
-                LOGI << "  -> " << toolkit::logkit::noendl; 
+                LOGD << "Reduction because of caller mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
+                LOGD << "  -> " << toolkit::logkit::noendl; 
                 for (size_t i = 0; i < size_t (cout - refined_cand.begin ()); ++i) { 
-                  LOGI << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
                 } 
-                LOGI << "";
+                LOGD << "";
               }
 
               refined_cand.erase (cout, refined_cand.end ());
@@ -600,12 +600,12 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
               }
 
               if (toolkit::logkit::verbosity () >= 50 && cout != refined_cand.end ()) {
-                LOGI << "Reduction because of callee mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
-                LOGI << "  -> " << toolkit::logkit::noendl; 
+                LOGD << "Reduction because of callee mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
+                LOGD << "  -> " << toolkit::logkit::noendl; 
                 for (size_t i = 0; i < size_t (cout - refined_cand.begin ()); ++i) { 
-                  LOGI << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
                 } 
-                LOGI << "";
+                LOGD << "";
               }
 
               refined_cand.erase (cout, refined_cand.end ());
@@ -627,7 +627,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
                 if (ed < uc->second.second) {
                   uc->second = std::make_pair (ca, ed);
                   if (toolkit::logkit::verbosity () >= 40) {
-                    LOGI << "Choosing " << layout_b.cell_name (cb) << " (layout_b) as new unique mapping for " << layout_a.cell_name (ca) << " (layout_a)";
+                    LOGD << "Choosing " << layout_b.cell_name (cb) << " (layout_b) as new unique mapping for " << layout_a.cell_name (ca) << " (layout_a)";
                   }
                 }
               }
@@ -635,7 +635,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
               int ed = tl::edit_distance (layout_a.cell_name (ca), layout_b.cell_name (cb));
               unique_candidates.insert (std::make_pair (cb, std::make_pair (ca, ed)));
               if (toolkit::logkit::verbosity () >= 40) {
-                LOGI << "Choosing " << layout_b.cell_name (cb) << " (layout_b) as unique mapping for " << layout_a.cell_name (ca) << " (layout_a)";
+                LOGD << "Choosing " << layout_b.cell_name (cb) << " (layout_b) as unique mapping for " << layout_a.cell_name (ca) << " (layout_a)";
               }
             }
 
@@ -660,12 +660,12 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
     }
 
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << "Further refined candidates:";
+      LOGD << "Further refined candidates:";
       dump_mapping (candidates, layout_a, layout_b);
     }
     
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Cell mapping - iteration " << iteration << ": removal of uniquely mapped cells on B side";
+      LOGD << "Cell mapping - iteration " << iteration << ": removal of uniquely mapped cells on B side";
     }
 
     for (std::map <db::cell_index_type, std::vector<db::cell_index_type> >::iterator cand = candidates.begin (); cand != candidates.end (); ++cand) {
@@ -691,7 +691,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
     }
     
     if (toolkit::logkit::verbosity () >= 40) {
-      LOGI << "After reduction of mapped cells on b side:";
+      LOGD << "After reduction of mapped cells on b side:";
       dump_mapping (candidates, layout_a, layout_b);
     }
     
@@ -717,18 +717,18 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
       }
     }
 
-    LOGI << "Geometry mapping statistics:";
-    LOGI << "  Total cells = " << total;
-    LOGI << "  Not mapped = " << not_mapped;
-    LOGI << "  Unique = " << unique;
-    LOGI << "  Non unique = " << non_unique << " (total " << alternatives << " of alternatives)";
+    LOGD << "Geometry mapping statistics:";
+    LOGD << "  Total cells = " << total;
+    LOGD << "  Not mapped = " << not_mapped;
+    LOGD << "  Unique = " << unique;
+    LOGD << "  Non unique = " << non_unique << " (total " << alternatives << " of alternatives)";
 
   }
 
   //  Resolve mapping according to string match
 
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Cell mapping - string mapping as last resort";
+    LOGD << "Cell mapping - string mapping as last resort";
   }
 
   for (std::map <db::cell_index_type, std::vector<db::cell_index_type> >::iterator cand = candidates.begin (); cand != candidates.end (); ++cand) {
@@ -776,7 +776,7 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
       ++total;
       if (cand->second.size () == 0) {
         if (toolkit::logkit::verbosity () >= 30) {
-          LOGI << "Unmapped cell: " << layout_a.cell_name (cand->first);
+          LOGD << "Unmapped cell: " << layout_a.cell_name (cand->first);
         }
         ++not_mapped;
       } else if (cand->second.size () == 1) {
@@ -787,11 +787,11 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
       }
     }
 
-    LOGI << "Final mapping statistics:";
-    LOGI << "  Total cells = " << total;
-    LOGI << "  Not mapped = " << not_mapped;
-    LOGI << "  Unique = " << unique;
-    LOGI << "  Non unique = " << non_unique << " (total " << alternatives << " of alternatives)";
+    LOGD << "Final mapping statistics:";
+    LOGD << "  Total cells = " << total;
+    LOGD << "  Not mapped = " << not_mapped;
+    LOGD << "  Unique = " << unique;
+    LOGD << "  Non unique = " << non_unique << " (total " << alternatives << " of alternatives)";
 
   }
 }
@@ -804,21 +804,21 @@ CellMapping::extract_unique (std::map <db::cell_index_type, std::vector<db::cell
   if (cand->second.size () == 1) {
 
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "  (U) " << layout_a.cell_name (cand->first) << " -> " << layout_b.cell_name (cand->second.front ()) << " (" << cand->first << " -> " << cand->second.front () << ")";
+      LOGD << "  (U) " << layout_a.cell_name (cand->first) << " -> " << layout_b.cell_name (cand->second.front ()) << " (" << cand->first << " -> " << cand->second.front () << ")";
     }
     unique_mapping.insert (std::make_pair (cand->second.front (), cand->first));
 
   } else if (toolkit::logkit::verbosity () >= 30) {
 
-    LOGI << "      " << layout_a.cell_name (cand->first) << " ->" << toolkit::logkit::noendl;
+    LOGD << "      " << layout_a.cell_name (cand->first) << " ->" << toolkit::logkit::noendl;
     int n = 5;
     for (std::vector<db::cell_index_type>::const_iterator c = cand->second.begin (); c != cand->second.end () && --n > 0; ++c) {
-      LOGI << " " << layout_b.cell_name (*c) << toolkit::logkit::noendl;
+      LOGD << " " << layout_b.cell_name (*c) << toolkit::logkit::noendl;
     }
     if (n == 0) {
-      LOGI << " ..";
+      LOGD << " ..";
     } else {
-      LOGI << "";
+      LOGD << "";
     }
 
   }
@@ -829,15 +829,15 @@ CellMapping::dump_mapping (const std::map <db::cell_index_type, std::vector<db::
                            const db::Layout &layout_a, const db::Layout &layout_b)
 {
   for (std::map <db::cell_index_type, std::vector<db::cell_index_type> >::const_iterator cand = candidates.begin (); cand != candidates.end (); ++cand) {
-    LOGI << "  " << layout_a.cell_name (cand->first) << " ->" << toolkit::logkit::noendl;
+    LOGD << "  " << layout_a.cell_name (cand->first) << " ->" << toolkit::logkit::noendl;
     int n = 5;
     for (std::vector<db::cell_index_type>::const_iterator c = cand->second.begin (); c != cand->second.end () && --n > 0; ++c) {
-      LOGI << " " << layout_b.cell_name (*c) << toolkit::logkit::noendl;
+      LOGD << " " << layout_b.cell_name (*c) << toolkit::logkit::noendl;
     }
     if (n == 0) {
-      LOGI << " ..";
+      LOGD << " ..";
     } else {
-      LOGI << "";
+      LOGD << "";
     }
   }
 }

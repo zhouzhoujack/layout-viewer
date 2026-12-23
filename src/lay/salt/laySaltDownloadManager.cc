@@ -206,7 +206,7 @@ SaltDownloadManager::compute_list (const lay::Salt &salt, const lay::Salt &salt_
 
             //  Grain is present, but too old -> update version and reload in the next iteration
             if (toolkit::logkit::verbosity() >= 20) {
-              LOGI << "Upgrading installation request as required by package " << p.name << ": " << d->name << " (" << d->version << ") with URL " << d->url;
+              LOGD << "Upgrading installation request as required by package " << p.name << ": " << d->name << " (" << d->version << ") with URL " << d->url;
             }
 
             pd.downloaded = false;
@@ -224,20 +224,20 @@ SaltDownloadManager::compute_list (const lay::Salt &salt, const lay::Salt &salt_
             if (SaltGrain::compare_versions (g->version (), d->version) < 0) {
 
               if (toolkit::logkit::verbosity() >= 20) {
-                LOGI << "Considering for update as dependency: " << d->name << " (" << d->version << ") with URL " << d->url;
+                LOGD << "Considering for update as dependency: " << d->name << " (" << d->version << ") with URL " << d->url;
               }
               m_registry.push_back (Descriptor (d->name, std::string (), d->url, d->version));
 
             } else {
               if (toolkit::logkit::verbosity() >= 20) {
-                LOGI << "Dependency already satisfied: " << d->name << "(" << d->version << ")";
+                LOGD << "Dependency already satisfied: " << d->name << "(" << d->version << ")";
               }
             }
 
           } else {
 
             if (toolkit::logkit::verbosity() >= 20) {
-              LOGI << "Considering for download as dependency: " << d->name << " (" << d->version << ") with URL " << d->url;
+              LOGD << "Considering for download as dependency: " << d->name << " (" << d->version << ") with URL " << d->url;
             }
             m_registry.push_back (Descriptor (d->name, std::string (), d->url, d->version));
 
@@ -302,7 +302,7 @@ SaltDownloadManager::fetch_missing (const lay::Salt &salt, const lay::Salt &salt
         } else {
           if (p->url.empty ()) {
             if (toolkit::logkit::verbosity() >= 20) {
-              LOGI << "Resolved package URL for package " << p->name << ": " << g->url ();
+              LOGD << "Resolved package URL for package " << p->name << ": " << g->url ();
             }
             p->url = g->url ();
           }
@@ -343,11 +343,11 @@ SaltDownloadManager::fetch_missing (const lay::Salt &salt, const lay::Salt &salt
     if (g) {
       if (SaltGrain::compare_versions (p->version, g->version ()) <= 0 && p->url == g->url ()) {
         if (toolkit::logkit::verbosity() >= 20) {
-          LOGI << "Package already present with sufficient version - not installed again: " << p->name << " (" << p->version << ")";
+          LOGD << "Package already present with sufficient version - not installed again: " << p->name << " (" << p->version << ")";
         }
       } else {
         if (toolkit::logkit::verbosity() >= 20) {
-          LOGI << "Considering package for upgrade or URL switch: " << p->name << ", from " << g->url () << "(" << g->version () << ") to " << p->url << "(" << p->version << ")";
+          LOGD << "Considering package for upgrade or URL switch: " << p->name << ", from " << g->url () << "(" << g->version () << ") to " << p->url << "(" << p->version << ")";
         }
         m_registry.push_back (*p);
       }
@@ -508,7 +508,7 @@ SaltDownloadManager::execute (lay::SaltManagerDialog *parent, lay::Salt &salt)
         LOGE << geo::to_string (QObject::tr ("Installation failed for package %1").arg (geo::to_qstring (target.name ())));
         result = false;
       } else {
-        LOGI << geo::to_string (QObject::tr ("Package %1 installed successfully").arg (geo::to_qstring (target.name ())));
+        LOGD << geo::to_string (QObject::tr ("Package %1 installed successfully").arg (geo::to_qstring (target.name ())));
       }
 
     }

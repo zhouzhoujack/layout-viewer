@@ -596,7 +596,7 @@ void MainWindow::select_mode(int m)
     if (m_mode != m)
     {
         m_mode = m;
-        LOGI << "mode: " << m;
+        LOGD << "mode: " << m;
         for (std::vector<lay::LayoutView*>::iterator vp = mp_views.begin(); vp != mp_views.end(); ++vp)
         {
             (*vp)->mode(m);
@@ -1105,7 +1105,7 @@ void MainWindow::open_recent(size_t i)
     std::string fn(m_mru[i].first);
     std::string tech(m_mru[i].second);
 
-    LOGI << "recent file: " << fn;
+    LOGD << "recent file: " << fn;
 
     if (check_exist_file(fn))
     {

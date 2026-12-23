@@ -3203,7 +3203,7 @@ void LayoutView::do_load_layer_props(const std::string& fn, bool map_cv, int cv_
 
     update_content();
 
-    LOGI << "Loaded layer properties from " << fn;
+    LOGD << "Loaded layer properties from " << fn;
 }
 
 void LayoutView::save_layer_props(const std::string& fn)
@@ -3229,7 +3229,7 @@ void LayoutView::save_layer_props(const std::string& fn)
         lay::LayerPropertiesList::save(os, props);
     }
 
-    LOGI << "Saved layer properties to " << fn;
+    LOGD << "Saved layer properties to " << fn;
 }
 
 void LayoutView::add_new_layers(const std::vector<unsigned int>& layer_ids, int cv_index)
@@ -3362,7 +3362,7 @@ void LayoutView::save_screenshot(const std::string& fn)
             geo::to_string(writer.errorString()));
     }
 
-    LOGI << "Saved screen shot to " << fn;
+    LOGD << "Saved screen shot to " << fn;
 }
 
 QImage LayoutView::get_image(unsigned int width, unsigned int height)
@@ -3421,7 +3421,7 @@ void LayoutView::save_image(const std::string& fn, unsigned int width, unsigned 
             geo::to_string(writer.errorString()));
     }
 
-    LOGI << "Saved screen shot to " << fn;
+    LOGD << "Saved screen shot to " << fn;
 }
 
 void LayoutView::save_image_with_options(const std::string& fn, unsigned int width,
@@ -3461,7 +3461,7 @@ void LayoutView::save_image_with_options(const std::string& fn, unsigned int wid
             geo::to_string(writer.errorString()));
     }
 
-    LOGI << "Saved screen shot to " << fn;
+    LOGD << "Saved screen shot to " << fn;
 }
 
 void LayoutView::reload_layout(unsigned int cv_index)
@@ -3554,7 +3554,7 @@ void LayoutView::reload_layout(unsigned int cv_index)
         }
 
         {
-            LOGI << geo::to_string(QObject::tr("Loading file: ")) << filename;
+            LOGD << geo::to_string(QObject::tr("Loading file: ")) << filename;
             tl::SelfTimer timer(toolkit::logkit::verbosity() >= 11, geo::to_string(QObject::tr("Loading")));
 
             //  Load with the previous options again.
@@ -3847,7 +3847,7 @@ unsigned int LayoutView::load_layout(const std::string& filename,
 
         //  load the file
         {
-            LOGI << geo::to_string(QObject::tr("Loading file: ")) << filename
+            LOGD << geo::to_string(QObject::tr("Loading file: ")) << filename
                     << geo::to_string(QObject::tr(" with technology: ")) << technology;
             lmap = cv->load(options, technology);
         }
@@ -4018,7 +4018,7 @@ void LayoutView::create_initial_layer_props(int cv_index, const std::string& lyp
             {
                 props.clear();
                 tl::XMLFileSource in(lyp_file);
-                LOGI << geo::to_string(QObject::tr("Loading layer properties file: "))
+                LOGD << geo::to_string(QObject::tr("Loading layer properties file: "))
                         << lyp_file;
                 lay::LayerPropertiesList::load(in, props);
                 loaded = true;

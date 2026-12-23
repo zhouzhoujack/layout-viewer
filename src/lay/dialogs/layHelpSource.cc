@@ -346,7 +346,7 @@ void
 HelpSource::scan (const std::string &path, geo::AbsoluteProgress &progress)
 {
   if (toolkit::logkit::verbosity () >= 20) {
-    LOGI << "Help provider: scanning contents for " << path;
+    LOGD << "Help provider: scanning contents for " << path;
   }
 
   ++progress;
@@ -449,7 +449,7 @@ HelpSource::get_dom (const std::string &u)
   for (tl::Registrar<lay::HelpProvider>::iterator cls = tl::Registrar<lay::HelpProvider>::begin (); cls != tl::Registrar<lay::HelpProvider>::end (); ++cls) {
     if (path.startsWith (geo::to_qstring ("/" + cls->folder () + "/"))) {
       if (toolkit::logkit::verbosity () >= 20) {
-        LOGI << "Help provider: create content for " << u;
+        LOGD << "Help provider: create content for " << u;
       }
       return cls->get (u);
     }
@@ -463,7 +463,7 @@ HelpSource::get_dom (const std::string &u)
 #endif
   } else if (path == QString::fromUtf8 ("/index.xml")) {
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Help provider: create content for " << u;
+      LOGD << "Help provider: create content for " << u;
     }
     return produce_main_index ();
   } else {

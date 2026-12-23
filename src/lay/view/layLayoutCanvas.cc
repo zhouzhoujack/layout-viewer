@@ -376,7 +376,7 @@ LayoutCanvas::prepare_drawing ()
       mp_redraw_thread->commit (m_layers, m_viewport_l, 1.0 / double (m_oversampling * m_dpr));
 
       if (toolkit::logkit::verbosity () >= 20) {
-        LOGI << "Restored image from cache";
+        LOGD << "Restored image from cache";
       }
       restore_data (c->data ());
 

@@ -57,7 +57,7 @@ BookmarkList::load (const std::string &fn)
   m_list.clear ();
   bookmarks_structure.parse (in, m_list); 
 
-  LOGI << "Loaded bookmarks from " << fn;
+  LOGD << "Loaded bookmarks from " << fn;
 }
 
 void 
@@ -66,7 +66,7 @@ BookmarkList::save (const std::string &fn) const
   tl::OutputStream os (fn, tl::OutputStream::OM_Plain);
   bookmarks_structure.write (os, m_list); 
 
-  LOGI << "Saved bookmarks to " << fn;
+  LOGD << "Saved bookmarks to " << fn;
 }
 
 std::string

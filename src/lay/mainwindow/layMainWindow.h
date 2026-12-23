@@ -1,20 +1,20 @@
 #pragma once
 
-#include <QAction>
 #include "detail/utilsObject.h"
 #include "detail/utilsDeferredExecution.h"
 #include "detail/utilsProgress.h"
 #include "detail/utilsEvents.h"
+#include "detail/geoManager.h"
+
 #include <QDockWidget>
 #include <QMainWindow>
 #include <QMenuBar>
+#include <QAction>
 #include <QMessageBox>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QToolBar>
 #include <QInputDialog>
-
-#include "detail/geoManager.h"
 
 #include "layCommandPanel.h"
 #include "layLayoutView.h"

@@ -412,7 +412,7 @@ BEGIN_PROTECTED
       std::string fn (lvsdb->filename ());
       if (save_dialog.get_save (fn)) {
 
-        LOGI << tl::to_string (QObject::tr ("Saving file: ")) << fn;
+        LOGD << tl::to_string (QObject::tr ("Saving file: ")) << fn;
         tl::SelfTimer timer (toolkit::logkit::verbosity () >= 11, tl::to_string (QObject::tr ("Saving")));
 
         lvsdb->save (fn, true);
@@ -426,7 +426,7 @@ BEGIN_PROTECTED
       std::string fn (l2ndb->filename ());
       if (save_dialog.get_save (fn)) {
 
-        LOGI << tl::to_string (QObject::tr ("Saving file: ")) << fn;
+        LOGD << tl::to_string (QObject::tr ("Saving file: ")) << fn;
         tl::SelfTimer timer (toolkit::logkit::verbosity () >= 11, tl::to_string (QObject::tr ("Saving")));
 
         l2ndb->save (fn, true);
@@ -450,7 +450,7 @@ BEGIN_PROTECTED
     db::LayoutToNetlist *l2ndb = view ()->get_l2ndb (m_l2n_index);
     if (l2ndb && ! l2ndb->filename ().empty ()) {
 
-      LOGI << tl::to_string (QObject::tr ("Loading file: ")) << l2ndb->filename ();
+      LOGD << tl::to_string (QObject::tr ("Loading file: ")) << l2ndb->filename ();
       tl::SelfTimer timer (toolkit::logkit::verbosity () >= 11, tl::to_string (QObject::tr ("Loading")));
 
       browser_page->set_db (0);
@@ -490,7 +490,7 @@ BEGIN_PROTECTED
   lay::FileDialog open_dialog (this, tl::to_string (QObject::tr ("Load Netlist/LVS Database File")), fmts);
   if (open_dialog.get_open (m_open_filename)) {
 
-    LOGI << tl::to_string (QObject::tr ("Loading file: ")) << m_open_filename;
+    LOGD << tl::to_string (QObject::tr ("Loading file: ")) << m_open_filename;
     tl::SelfTimer timer (toolkit::logkit::verbosity () >= 11, tl::to_string (QObject::tr ("Loading")));
 
     int l2n_index = view ()->add_l2ndb (db::LayoutToNetlist::create_from_file (m_open_filename));

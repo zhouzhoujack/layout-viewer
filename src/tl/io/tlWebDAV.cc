@@ -242,7 +242,7 @@ WebDAVObject::download (const std::string &url, const std::string &target)
 
   try {
 
-    LOGI << tr ("Fetching file structure from ") << url;
+    LOGD << tr ("Fetching file structure from ") << url;
     tl::AbsoluteProgress progress (tl::sprintf (tl::to_string (tr ("Fetching directory structure from %s")), url));
     fetch_download_items (url, target, items, progress);
 
@@ -254,13 +254,13 @@ WebDAVObject::download (const std::string &url, const std::string &target)
   bool has_errors = false;
 
   {
-    LOGI << tl::sprintf (tl::to_string (tr ("Downloading %d file(s) now ..")), items.size ());
+    LOGD << tl::sprintf (tl::to_string (tr ("Downloading %d file(s) now ..")), items.size ());
 
     tl::RelativeProgress progress (tl::sprintf (tl::to_string (tr ("Downloading file(s) from %s")), url), items.size (), 1);
 
     for (std::list<DownloadItem>::const_iterator i = items.begin (); i != items.end (); ++i) {
 
-      LOGI << tl::sprintf (tl::to_string (tr ("Downloading '%s' to '%s' ..")), i->url, i->path);
+      LOGD << tl::sprintf (tl::to_string (tr ("Downloading '%s' to '%s' ..")), i->url, i->path);
 
       try {
 

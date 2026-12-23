@@ -335,7 +335,7 @@ SaltGrains::include (const std::string &src_in)
     }
 
     if (toolkit::logkit::verbosity () >= 20) {
-      LOGI << "Including package index from " << src;
+      LOGD << "Including package index from " << src;
     }
 
     lay::SaltGrains g;

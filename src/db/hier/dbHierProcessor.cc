@@ -544,7 +544,7 @@ local_processor_cell_contexts<TS, TI, TR>::compute_results (const local_processo
     ++index;
 
     if (toolkit::logkit::verbosity () >= proc->base_verbosity () + 20) {
-      LOGI << tr ("Computing local results for ") << cell->layout ()->cell_name (cell->cell_index ()) << " (context " << index << "/" << total << ")";
+      LOGD << tr ("Computing local results for ") << cell->layout ()->cell_name (cell->cell_index ()) << " (context " << index << "/" << total << ")";
     }
 
     if (first) {
@@ -1420,9 +1420,9 @@ void local_processor<TS, TI, TR>::compute_contexts (local_processor_contexts<TS,
 
   if (toolkit::logkit::verbosity () >= m_base_verbosity + 20) {
     if (! subject_parent) {
-      LOGI << tr ("Computing context for top cell ") << mp_subject_layout->cell_name (subject_cell->cell_index ());
+      LOGD << tr ("Computing context for top cell ") << mp_subject_layout->cell_name (subject_cell->cell_index ());
     } else {
-      LOGI << tr ("Computing context for ") << mp_subject_layout->cell_name (subject_parent->cell_index ()) << " -> " << mp_subject_layout->cell_name (subject_cell->cell_index ()) << " @" << subject_cell_inst.to_string ();
+      LOGD << tr ("Computing context for ") << mp_subject_layout->cell_name (subject_parent->cell_index ()) << " -> " << mp_subject_layout->cell_name (subject_cell->cell_index ()) << " @" << subject_cell_inst.to_string ();
     }
   }
 

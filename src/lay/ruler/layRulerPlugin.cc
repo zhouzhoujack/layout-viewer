@@ -936,7 +936,7 @@ RulerPlugin::sync_ruler_tree ()
 
     QStandardItem *item = mp_tree->add_node (layout_node, info.name, info.description, info.id);
     if (!item) {
-      tl::error << "Unable to create ruler list item in the resource tree";
+      toolkit::logkit::error << "Unable to create ruler list item in the resource tree";
       return;
     }
     item->setIcon (info.icon);
@@ -955,7 +955,7 @@ RulerPlugin::sync_ruler_tree ()
 
   const bool synced = mp_tree->sync_child_nodes (ruler_list, rulers);
   if (!synced) {
-    tl::error << "Unable to synchronize ruler items in the resource tree";
+    toolkit::logkit::error << "Unable to synchronize ruler items in the resource tree";
   }
 }
 

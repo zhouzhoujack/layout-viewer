@@ -1468,7 +1468,7 @@ Database::clear ()
 void
 Database::load (const std::string &fn)
 {
-  LOGI << "Loading RDB from " << fn;
+  LOGD << "Loading RDB from " << fn;
 
   tl::InputStream stream (fn);
   rdb::Reader reader (stream);
@@ -1482,7 +1482,7 @@ Database::load (const std::string &fn)
   reset_modified ();
 
   if (toolkit::logkit::verbosity () >= 10) {
-    LOGI << "Loaded RDB from " << fn;
+    LOGD << "Loaded RDB from " << fn;
   }
 }
 
