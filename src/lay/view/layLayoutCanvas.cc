@@ -239,6 +239,13 @@ LayoutCanvas::~LayoutCanvas ()
 void
 LayoutCanvas::key_event (unsigned int key, unsigned int buttons)
 {
+  if (int (key) == Qt::Key_Delete) {
+    mp_view->del ();
+    mp_view->cancel ();
+    mp_view->clear_selection ();
+    return;
+  }
+
   if (! (buttons & lay::ShiftButton)) {
     if (int (key) == Qt::Key_Down) {
       emit down_arrow_key_pressed ();

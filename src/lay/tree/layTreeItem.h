@@ -29,7 +29,6 @@ public:
 
 };
 
-
 class LayoutListItem : public TreeItemBase{
 public:
     LayoutListItem();
