@@ -535,9 +535,9 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
 
         if (toolkit::logkit::verbosity () >= 50) {
           LOGD << "--- Cell: " << layout_a.cell_name (cand->first);
-          LOGD << "Before reduction: " << toolkit::logkit::noendl; 
+          LOGD << "Before reduction: " << toolkit::logkit::noendl;
           for (size_t i = 0; i < refined_cand.size (); ++i) { 
-            LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+            LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl;
           } 
           LOGD << "";
         }
@@ -564,9 +564,9 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
 
               if (toolkit::logkit::verbosity () >= 50 && cout != refined_cand.end ()) {
                 LOGD << "Reduction because of caller mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
-                LOGD << "  -> " << toolkit::logkit::noendl; 
+                LOGD << "  -> " << toolkit::logkit::noendl;
                 for (size_t i = 0; i < size_t (cout - refined_cand.begin ()); ++i) { 
-                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl;
                 } 
                 LOGD << "";
               }
@@ -601,9 +601,9 @@ CellMapping::create_from_geometry (const db::Layout &layout_a, db::cell_index_ty
 
               if (toolkit::logkit::verbosity () >= 50 && cout != refined_cand.end ()) {
                 LOGD << "Reduction because of callee mapping: " << layout_a.cell_name (*c) << " <-> " << layout_b.cell_name (others[0]);
-                LOGD << "  -> " << toolkit::logkit::noendl; 
+                LOGD << "  -> " << toolkit::logkit::noendl;
                 for (size_t i = 0; i < size_t (cout - refined_cand.begin ()); ++i) { 
-                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl; 
+                  LOGD << " " << layout_b.cell_name(refined_cand[i]) << toolkit::logkit::noendl;
                 } 
                 LOGD << "";
               }
